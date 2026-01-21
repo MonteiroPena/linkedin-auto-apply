@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>LinkedIn Auto Apply</title>
+    <style>
+        body {
+            width: 320px;
+            padding: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: #333;
+        }
+        h1 {
+            font-size: 18px;
+            color: #0a66c2;
+            margin-bottom: 10px;
+        }
+        h2 {
+            font-size: 14px;
+            margin-top: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            text-align: left;
+        }
+        button {
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        #applyButton { background-color: #0a66c2; }
+        #applyButton:hover { background-color: #004182; }
+        
+        #stopButton { background-color: #d11124; }
+        #stopButton:hover { background-color: #a00c1b; }
+
+        #status {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+            min-height: 15px;
+        }
+        
+        .qa-container {
+            text-align: left;
+            margin-top: 10px;
+        }
+        .qa-item {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .qa-list {
+            max-height: 150px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+        .remove-btn {
+            background-color: transparent;
+            color: #666;
+            border: 1px solid #ccc;
+            width: 25px;
+            padding: 0;
+            border-radius: 4px;
+        }
+        #addQaButton {
+            background-color: #057642;
+            margin-top: 5px;
+        }
+        label {
+            font-size: 11px;
+            display: block;
+            text-align: left;
+            margin-bottom: 2px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>LinkedIn Auto Apply</h1>
+    
+    <div id="controls">
+        <button id="applyButton">▶ Iniciar Automação</button>
+        <button id="stopButton">⏹ Parar Automação</button>
+    </div>
+    <div id="status">Pronto para iniciar.</div>
+
+    <h2>Banco de Respostas</h2>
+    <p style="font-size: 11px; text-align: left; color: #666;">
+        Defina respostas para perguntas comuns. Se a pergunta contiver a palavra-chave, a resposta será usada.
+    </p>
+
+    <div class="qa-container">
+        <div class="qa-item">
+            <div style="flex: 1;">
+                <label>Palavra-chave (ex: anos)</label>
+                <input type="text" id="newKey" placeholder="Ex: pretensão">
+            </div>
+            <div style="flex: 1;">
+                <label>Resposta</label>
+                <input type="text" id="newValue" placeholder="Ex: 5000">
+            </div>
+        </div>
+        <button id="addQaButton" style="width: auto; padding: 5px 15px; font-size: 12px;">+ Adicionar</button>
+    </div>
+
+    <div id="qaList" class="qa-list">
+        <!-- Itens adicionados aparecerão aqui -->
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
